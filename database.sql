@@ -1,0 +1,15 @@
+CREATE DATABASE rental_ps CHARACTER SET utf8mb4;
+USE rental_ps;
+CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(80) NOT NULL,email VARCHAR(120) NOT NULL UNIQUE,phone VARCHAR(20),password VARCHAR(255) NOT NULL,role ENUM('admin','karyawan','pelanggan') NOT NULL DEFAULT 'pelanggan',active TINYINT NOT NULL DEFAULT 1);
+CREATE TABLE room_categories(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(50) NOT NULL,description VARCHAR(255),price INT NOT NULL);
+CREATE TABLE room_units(id INT AUTO_INCREMENT PRIMARY KEY,category_id INT NOT NULL,code VARCHAR(30) NOT NULL UNIQUE,active TINYINT NOT NULL DEFAULT 1,FOREIGN KEY(category_id) REFERENCES room_categories(id));
+CREATE TABLE bookings(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT NULL,customer_name VARCHAR(80) NOT NULL,unit_id INT NOT NULL,type ENUM('online','walkin') NOT NULL,start_at DATETIME NOT NULL,end_at DATETIME NOT NULL,hours INT NOT NULL,price_per_hour INT NOT NULL,total INT NOT NULL,status ENUM('pending','confirmed','playing','done','cancelled') NOT NULL,hold_until DATETIME NULL,created_by INT NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(unit_id,start_at),FOREIGN KEY(unit_id) REFERENCES room_units(id),FOREIGN KEY(user_id) REFERENCES users(id));
+CREATE TABLE payments(id INT AUTO_INCREMENT PRIMARY KEY,booking_id INT NOT NULL UNIQUE,method ENUM('qris','transfer','tunai') NOT NULL,amount INT NOT NULL,status ENUM('unpaid','waiting','paid','rejected') NOT NULL,proof MEDIUMBLOB,proof_mime VARCHAR(30),verified_by INT,paid_at DATETIME,FOREIGN KEY(booking_id) REFERENCES bookings(id));
+CREATE TABLE payment_settings(id INT PRIMARY KEY,bank_name VARCHAR(50),account_number VARCHAR(40),account_holder VARCHAR(80),qris MEDIUMBLOB,qris_mime VARCHAR(30));
+CREATE TABLE booking_status_logs(id INT AUTO_INCREMENT PRIMARY KEY,booking_id INT NOT NULL,status VARCHAR(20),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE activity_logs(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT,action VARCHAR(40),detail VARCHAR(190),ip VARCHAR(45),created_at DATETIME);
+INSERT INTO payment_settings(id,bank_name,account_number,account_holder) VALUES(1,'Bank Contoh','0000000000','Rental PS');
+INSERT INTO room_categories VALUES(1,'Reguler','Open space, PS4',15000),(2,'VIP Room','Ruang tertutup ber-AC, sofa, PS5/PS5 Pro, TV 55–65 inci, soundbar',35000),(3,'Suite / Party','8–10 orang, AC, sofa, PS5/PS5 Pro, TV 55–65 inci, soundbar, Nintendo Switch',50000);
+INSERT INTO room_units(category_id,code) WITH RECURSIVE n AS(SELECT 1 i UNION ALL SELECT i+1 FROM n WHERE i<20)
+SELECT 1,CONCAT('Reguler ',LPAD(i,2,'0')) FROM n UNION ALL SELECT 2,CONCAT('VIP ',LPAD(i,2,'0')) FROM n WHERE i<=10 UNION ALL SELECT 3,CONCAT('Suite ',LPAD(i,2,'0')) FROM n WHERE i<=5;
+INSERT INTO users(name,email,password,role) VALUES('Admin','admin@rental.test','$2y$10$NUelQi.L8xzI.Wt1hpc7XeJMr6p/GRZwqUE7DkU90v61jMtbmy9eG','admin'),('Karyawan','karyawan@rental.test','$2y$10$jo4uex9HDmDh4txIkMDite3ezhFo8yNTUeKq2enOOLX1GwtvwWL/W','karyawan');
