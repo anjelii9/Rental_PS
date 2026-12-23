@@ -1,6 +1,7 @@
 <?php
 require __DIR__.'/lib.php';
 expire();
+ob_start();
 $p=get('p','home');
 if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!hash_equals($_SESSION['csrf']??'',in('csrf'))||!isset($_SESSION['csrf'])){http_response_code(400);exit('Sesi formulir tidak valid. Muat ulang halaman (maks. upload 2 MB).');}
@@ -17,7 +18,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   if(q("SELECT COUNT(*) FROM activity_logs WHERE action='login_gagal' AND detail=? AND created_at>?",[$mail,date('Y-m-d H:i:s',time()-900)])->fetchColumn()>=5)go('login','Terlalu banyak percobaan. Tunggu 15 menit.');
   $u=q('SELECT * FROM users WHERE email=? AND active=1',[$mail])->fetch();
   if(!$u||!password_verify($_POST['password']??'',$u['password'])){logact('login_gagal',$mail);go('login','Email atau password salah.');}
-  session_regenerate_id(true);$_SESSION['uid']=$u['id'];logact('login');go($u['role']==='pelanggan'?'book':'dashboard');
+  session_regenerate_id(true);$_SESSION['uid']=$u['id'];logact('login');
+  if(!empty($_SESSION['back'])){$to=$_SESSION['back'];unset($_SESSION['back']);go($to);}
+  go($u['role']==='pelanggan'?'book':'dashboard');
  }
  if($a==='logout'){session_destroy();header('Location: index.php');exit;}
  if($a==='book'||$a==='walkin'){
@@ -42,10 +45,10 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   $f=image('proof');if(!$f)go("pay&id=$id",'Unggah JPG/PNG maksimal 2 MB.');
   q("UPDATE payments SET proof=?,proof_mime=?,status='waiting' WHERE booking_id=?",[$f[0],$f[1],$id]);
   q('UPDATE bookings SET hold_until=NULL WHERE id=?',[$id]);
-  logact('bukti_diunggah',"#$id");go('history','Bukti terkirim, menunggu verifikasi admin.');
+  logact('bukti_diunggah',"#$id");go('history','Bukti terkirim, menunggu verifikasi petugas.');
  }
  if($a==='verify'){
-  need('admin');$ok=in('result')==='ok';
+  need('admin','karyawan');$ok=in('result')==='ok';
   $b=q("SELECT b.* FROM bookings b JOIN payments p ON p.booking_id=b.id WHERE b.id=? AND b.status<>'cancelled' AND p.status='waiting'",[$id])->fetch();
   if(!$b)go('verify','Data sudah berubah.');
   q('UPDATE payments SET status=?,verified_by=?,paid_at=? WHERE booking_id=?',[$ok?'paid':'rejected',$_SESSION['uid'],$ok?date('Y-m-d H:i:s'):null,$id]);
@@ -55,8 +58,8 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  }
  if($a==='status'){
   need('admin','karyawan');$to=in('to');
-  $b=q('SELECT b.status,p.status pay FROM bookings b JOIN payments p ON p.booking_id=b.id WHERE b.id=?',[$id])->fetch();
-  $ok=$b&&(($to==='playing'&&$b['status']==='confirmed'&&$b['pay']==='paid')||($to==='done'&&$b['status']==='playing')||($to==='cancelled'&&in_array($b['status'],['pending','confirmed'])&&$b['pay']!=='paid'));
+  $b=q('SELECT b.status,b.start_at,p.status pay FROM bookings b JOIN payments p ON p.booking_id=b.id WHERE b.id=?',[$id])->fetch();
+  $ok=$b&&(($to==='playing'&&$b['status']==='confirmed'&&$b['pay']==='paid'&&substr($b['start_at'],0,10)<=date('Y-m-d'))||($to==='done'&&$b['status']==='playing')||($to==='cancelled'&&in_array($b['status'],['pending','confirmed'])&&$b['pay']!=='paid'));
   if($ok){setStatus($id,$to);logact('status',"#$id $to");}
   go('dashboard&date='.urlencode(in('date')),$ok?'Status diperbarui.':'Perubahan status tidak diizinkan.');
  }
@@ -87,8 +90,9 @@ if($p==='file'){
  $u=need();$f=null;
  if(get('t')==='qris')$f=q('SELECT qris d,qris_mime m FROM payment_settings WHERE id=1')->fetch();
  else{$f=q('SELECT p.proof d,p.proof_mime m,b.user_id FROM payments p JOIN bookings b ON b.id=p.booking_id WHERE b.id=?',[(int)get('id')])->fetch();
-  if($f&&$u['role']!=='admin'&&$f['user_id']!=$u['id'])$f=null;}
+  if($f&&$u['role']==='pelanggan'&&$f['user_id']!=$u['id'])$f=null;}
  if(!$f||!$f['d']){http_response_code(404);exit;}
  header('Content-Type: '.$f['m']);header('Cache-Control: private, no-store');echo $f['d'];exit;
 }
+if($p==='ticket'&&!user()){$_SESSION['back']='ticket&id='.(int)get('id');go('login','Login untuk membuka bukti booking.');}
 require __DIR__.'/pages.php';

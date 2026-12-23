@@ -44,3 +44,13 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap
  body.menu nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0009}
  body.menu{overflow:hidden}
 }
+.pay dl{margin:0}.pay dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #c9c6f5}.pay dt{opacity:.7}.pay dd{margin:0;font-weight:700;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding:12px 16px;border-radius:14px;background:var(--gloss);color:#fff;font-weight:600}.total b{font-size:28px}
+.pay h3{display:flex;gap:10px;align-items:center;font-size:16px;margin:20px 0 10px}.pay h3 i{font-style:normal;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--v);color:#fff}
+.paybox{text-align:center;padding:14px;border:2px dashed var(--v);border-radius:14px;background:#fff}.paybox strong{display:block;font-size:26px;letter-spacing:2px;color:#3b2fb8}.paybox img{display:block;margin:10px auto 0;max-width:240px}
+.deadline{padding:10px 14px;border-radius:11px;background:#2EC4B626;border-left:4px solid var(--t)}.pay form+form{margin-top:10px}
+.rules{scroll-margin-top:90px;margin:36px 0}.rules>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule{padding:16px 18px;border-radius:16px;background:#f8fafcf0;color:var(--d);border-left:6px solid var(--t);box-shadow:0 10px 26px #0005;transition:transform .2s}.rule:hover{transform:translateY(-4px)}.rule.no{border-color:#e5484d}
+.rule span{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:800;background:#2EC4B633}.rule.no span{background:#fecaca;color:#9f1239}.rule b{display:block;margin-top:8px;font-size:17px}.rule p{margin:4px 0 0;opacity:.75}
+.ticket #qr{display:flex;justify-content:center;margin:18px 0 6px}.center{text-align:center}.btn.wide{display:block;text-align:center}
+@media print{body{background:#fff;display:block}header,footer,.ticket button,.flash{display:none}.ticket{box-shadow:none;border:1px solid #999}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
