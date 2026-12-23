@@ -28,7 +28,7 @@ Dashboard Karyawan
 <img width="1896" height="908" alt="image" src="https://github.com/user-attachments/assets/f8d01f7b-b320-43d2-9460-e8ac963f8253" />
 <img width="1917" height="737" alt="image" src="https://github.com/user-attachments/assets/3cd5e9cc-20dd-4e12-bc0c-9c773693c4bf" />
 
-![Booking](screenshots/booking.png)
+Booking
 <img width="1895" height="892" alt="image" src="https://github.com/user-attachments/assets/f98a9632-4baf-47cd-819b-70e63ad3ee53" />
 <img width="517" height="796" alt="image" src="https://github.com/user-attachments/assets/0691f5b9-d81e-43ce-ab68-149070a2af81" />
 
