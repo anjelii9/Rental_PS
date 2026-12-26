@@ -175,8 +175,6 @@ Saya menentukan jenis ruangan, harga, aturan sewa, peran pengguna, rancangan dat
 
 Pada draf tabel risiko, saya memeriksa R7 dengan salah memasukkan password akun karyawan saya sendiri lima kali. Setelah itu password yang benar pun ditolak, sehingga R7 memang ada di sistem saya. Saya tidak mengubah skornya karena akun bisa dipakai lagi setelah 15 menit.
 
-## Demo Live
-   [Gaming Room](https://rental-ps.free.je)
   
 ## Portofolio Lengkap
 
