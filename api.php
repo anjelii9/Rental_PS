@@ -43,6 +43,7 @@ if ($method === 'POST' && $route === 'bookings') {
     $jam   = (int) in('hours');
     $waktu = slot(in('date'), (int) in('start'), $jam);
     if (!$waktu) jawab(422, ['galat' => 'Jadwal tidak valid. Buka 09.00-24.00.']);
+        if ($jam < 2) jawab(422, ['galat' => 'Minimal sewa lewat API adalah 2 jam.']);
     if (!in_array(in('method'), ['qris', 'transfer'], true))
         jawab(422, ['galat' => 'Metode harus qris atau transfer.']);
     if (!q('SELECT id FROM room_units WHERE id=? AND active=1', [$unit])->fetch())
