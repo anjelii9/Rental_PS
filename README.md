@@ -2,6 +2,20 @@
 
 Aplikasi web PHP Native + MySQL bergaya glossy untuk mengelola rental PlayStation, baik booking online maupun walk-in. Memiliki tiga role (Admin, Karyawan, Pelanggan) dan 35 unit ruangan yang sudah di-seed.
 
+## Permasalahan yang ingin diselesaikan:
+- Pemesanan rental PS secara manual membutuhkan waktu dan berisiko terjadi kesalahan pencatatan.
+- Pelanggan kesulitan mengetahui ketersediaan ruangan dan jadwal rental.
+- Risiko terjadinya jadwal booking ganda.
+- Pengelolaan pembayaran dan bukti transfer kurang praktis.
+- Admin kesulitan memantau transaksi, pendapatan, dan aktivitas rental secara terpusat.
+
+## Solusi melalui website Gaming Room:
+- Menyediakan sistem booking online sehingga pelanggan bisa memesan tanpa datang langsung.
+- Menampilkan ketersediaan slot berdasarkan tanggal dan jam.
+- Mencegah pemesanan ganda pada unit dan waktu yang sama.
+- Menyediakan unggah bukti pembayaran dan verifikasi oleh admin.
+- Menyediakan dashboard admin dan karyawan untuk mengelola jadwal, transaksi, dan penyewaan.
+
 ## Tech Stack
 
 * PHP Native (8.0+)
@@ -31,6 +45,38 @@ Dashboard Karyawan
 Booking
 <img width="1895" height="892" alt="image" src="https://github.com/user-attachments/assets/f98a9632-4baf-47cd-819b-70e63ad3ee53" />
 <img width="517" height="796" alt="image" src="https://github.com/user-attachments/assets/0691f5b9-d81e-43ce-ab68-149070a2af81" />
+
+Aku akan menambahkan bagian **permasalahan, solusi melalui website Gaming Room, dan akun demo** agar presentasimu lebih meyakinkan dan penilai bisa memahami manfaat proyek yang kamu buat.
+
+### **1. Permasalahan dan solusi website**
+
+**Permasalahan yang ingin diselesaikan:**
+
+- Pemesanan rental PS secara manual membutuhkan waktu dan berisiko terjadi kesalahan pencatatan.
+- Pelanggan kesulitan mengetahui ketersediaan ruangan dan jadwal rental.
+- Risiko terjadinya jadwal booking ganda.
+- Pengelolaan pembayaran dan bukti transfer kurang praktis.
+- Admin kesulitan memantau transaksi, pendapatan, dan aktivitas rental secara terpusat.
+
+**Solusi melalui website Gaming Room:**
+
+- Menyediakan sistem booking online sehingga pelanggan bisa memesan tanpa datang langsung.
+- Menampilkan ketersediaan slot berdasarkan tanggal dan jam.
+- Mencegah pemesanan ganda pada unit dan waktu yang sama.
+- Menyediakan unggah bukti pembayaran dan verifikasi oleh admin.
+- Menyediakan dashboard admin dan karyawan untuk mengelola jadwal, transaksi, dan penyewaan.
+
+### 2. Akun demo dan akses website
+**Website Gaming Room**
+[Buka Website Gaming Room](https://rental-ps.free.je/index.php?utm_source=chatgpt.com)
+
+**Akun demo**
+
+| Role      | Username            | Password            |
+| --------- | ------------------- | ------------------- |
+| Admin     | [admin@rental.test]    | [Admin#12345]    |
+| Karyawan  | [karyawan@rental.test] | Karyawan#12345] |
+| Pelanggan | [Rtes@contoh.invalid]  | [pelanggan123]  |
 
 
 ## Fitur
