@@ -1,6 +1,5 @@
-# Gaming Room - Sistem Booking Online & Manajemen Rental PS
-
-Aplikasi web PHP Native + MySQL bergaya glossy untuk mengelola rental PlayStation, baik booking online maupun walk-in. Memiliki tiga role (Admin, Karyawan, Pelanggan) dan 35 unit ruangan yang sudah di-seed.
+# 🎮 Gaming Room — Sistem Booking Online & Manajemen Rental PS
+Gaming Room merupakan website rental PlayStation yang dirancang untuk mempermudah pelanggan dalam memesan ruangan tanpa harus datang langsung atau khawatir kehabisan slot. Dibangun menggunakan PHP Native dan MySQL, website ini menyediakan fitur booking online, pengecekan jadwal, pembayaran digital, serta pengelolaan transaksi melalui tiga hak akses, yaitu Admin, Karyawan, dan Pelanggan. Dengan 35 unit ruangan dan tampilan modern bergaya glossy, Gaming Room menghadirkan sistem rental yang lebih praktis, terorganisir, dan efisien.
 
 ## Permasalahan yang ingin diselesaikan:
 - Pemesanan rental PS secara manual membutuhkan waktu dan berisiko terjadi kesalahan pencatatan.
@@ -26,47 +25,27 @@ Aplikasi web PHP Native + MySQL bergaya glossy untuk mengelola rental PlayStatio
 
 ## Screenshot
 
-Beranda
+## Beranda
 <img width="1895" height="803" alt="image" src="https://github.com/user-attachments/assets/b882b2b0-0897-4b3a-aae1-696993263b9e" />
 <img width="1901" height="840" alt="image" src="https://github.com/user-attachments/assets/2c7d8b60-03f3-485b-899a-e6a84a566c1b" />
 <img width="1897" height="817" alt="image" src="https://github.com/user-attachments/assets/cf520abc-711a-4ee6-8df9-3beb231a7353" />
 <img width="1892" height="340" alt="image" src="https://github.com/user-attachments/assets/5a579205-a205-46db-b032-e4375f90ea4d" />
 
 
-Dashboard Admin
+## Dashboard Admin
 <img width="1902" height="798" alt="image" src="https://github.com/user-attachments/assets/1a5bc63b-56df-450d-9784-a34af46bd7f2" />
 <img width="1896" height="847" alt="image" src="https://github.com/user-attachments/assets/8173cb0b-ffaf-413e-9a0a-94a6631ee4e6" />
 <img width="1902" height="771" alt="image" src="https://github.com/user-attachments/assets/699cc4a8-a9b5-45b6-8d9a-d51ccb213f97" />
 
-Dashboard Karyawan
+## Dashboard Karyawan
 <img width="1896" height="908" alt="image" src="https://github.com/user-attachments/assets/f8d01f7b-b320-43d2-9460-e8ac963f8253" />
 <img width="1917" height="737" alt="image" src="https://github.com/user-attachments/assets/3cd5e9cc-20dd-4e12-bc0c-9c773693c4bf" />
 
-Booking
+## Booking
 <img width="1895" height="892" alt="image" src="https://github.com/user-attachments/assets/f98a9632-4baf-47cd-819b-70e63ad3ee53" />
 <img width="517" height="796" alt="image" src="https://github.com/user-attachments/assets/0691f5b9-d81e-43ce-ab68-149070a2af81" />
 
-Aku akan menambahkan bagian **permasalahan, solusi melalui website Gaming Room, dan akun demo** agar presentasimu lebih meyakinkan dan penilai bisa memahami manfaat proyek yang kamu buat.
-
-### **1. Permasalahan dan solusi website**
-
-**Permasalahan yang ingin diselesaikan:**
-
-- Pemesanan rental PS secara manual membutuhkan waktu dan berisiko terjadi kesalahan pencatatan.
-- Pelanggan kesulitan mengetahui ketersediaan ruangan dan jadwal rental.
-- Risiko terjadinya jadwal booking ganda.
-- Pengelolaan pembayaran dan bukti transfer kurang praktis.
-- Admin kesulitan memantau transaksi, pendapatan, dan aktivitas rental secara terpusat.
-
-**Solusi melalui website Gaming Room:**
-
-- Menyediakan sistem booking online sehingga pelanggan bisa memesan tanpa datang langsung.
-- Menampilkan ketersediaan slot berdasarkan tanggal dan jam.
-- Mencegah pemesanan ganda pada unit dan waktu yang sama.
-- Menyediakan unggah bukti pembayaran dan verifikasi oleh admin.
-- Menyediakan dashboard admin dan karyawan untuk mengelola jadwal, transaksi, dan penyewaan.
-
-### 2. Akun demo dan akses website
+### Akun demo dan akses website
 **Website Gaming Room**
 [Buka Website Gaming Room](https://rental-ps.free.je/index.php?utm_source=chatgpt.com)
 
