@@ -55,7 +55,7 @@ Gaming Room merupakan website rental PlayStation yang dirancang untuk mempermuda
 | --------- | ------------------- | ------------------- |
 | Admin     | [admin@rental.test]    | [Admin#12345]    |
 | Karyawan  | [karyawan@rental.test] | Karyawan#12345] |
-| Pelanggan | [Rtes@contoh.invalid]  | [pelanggan123]  |
+| Pelanggan | [tes@contoh.invalid]  | [pelanggan123]  |
 
 
 ## Fitur
